@@ -7,8 +7,11 @@ RUN npm install
 
 COPY bin /app/bin
 COPY app /app/app
+COPY domain_model /app/domain_model
+COPY infrastructure /app/infrastructure
 COPY .env /app/.env
 
 EXPOSE 3000
 
-CMD ["node", "bin/www"]
+CMD npm test && npm start
+

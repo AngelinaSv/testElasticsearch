@@ -3,7 +3,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 
-const ny_atticle_controller = require('./ny_article/ny_article_controller');
+const ny_times_article_controller = require('./ny_times_articles_module/controller');
 
 const app = express();
 
@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
-app.use('/', ny_atticle_controller);
+app.use('/', ny_times_article_controller);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
